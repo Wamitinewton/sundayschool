@@ -1,0 +1,7 @@
+{
+  "permissions": {
+    "allow": [
+      "Skill(developer-kit-java:devkit.java.architect-review)"
+    ]
+  }
+}

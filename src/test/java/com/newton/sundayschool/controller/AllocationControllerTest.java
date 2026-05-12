@@ -54,8 +54,8 @@ class AllocationControllerTest {
     }
 
     @Test
-    void byPayment_unauthenticated_returns403() throws Exception {
+    void byPayment_unauthenticated_returns401() throws Exception {
         mockMvc.perform(get("/api/allocations/payment/" + UUID.randomUUID()))
-                .andExpect(status().isForbidden());
+                .andExpect(status().isUnauthorized());
     }
 }

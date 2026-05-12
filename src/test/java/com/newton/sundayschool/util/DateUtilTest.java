@@ -35,10 +35,9 @@ class DateUtilTest {
     }
 
     @Test
-    void daysUntilNextBirthday_withBirthdayToday_rollsToNextYear() {
+    void daysUntilNextBirthday_withBirthdayToday_returnsZero() {
         LocalDate dob = LocalDate.now().minusYears(5);
-        long days = dateUtil.daysUntilNextBirthday(dob);
-        assertThat(days).isBetween(365L, 366L);
+        assertThat(dateUtil.daysUntilNextBirthday(dob)).isEqualTo(0L);
     }
 
     @Test

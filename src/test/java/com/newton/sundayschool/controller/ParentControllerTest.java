@@ -41,9 +41,9 @@ class ParentControllerTest {
     @MockitoBean AdminUserDetailsService userDetailsService;
 
     @Test
-    void list_withoutToken_returns403() throws Exception {
+    void list_withoutToken_returns401() throws Exception {
         mockMvc.perform(get("/api/parents"))
-                .andExpect(status().isForbidden());
+                .andExpect(status().isUnauthorized());
     }
 
     @Test

@@ -16,7 +16,7 @@ public class DateUtil {
     public long daysUntilNextBirthday(LocalDate dateOfBirth) {
         LocalDate today = LocalDate.now();
         LocalDate nextBirthday = dateOfBirth.withYear(today.getYear());
-        if (!nextBirthday.isAfter(today)) {
+        if (nextBirthday.isBefore(today)) {
             nextBirthday = nextBirthday.plusYears(1);
         }
         return today.until(nextBirthday, ChronoUnit.DAYS);

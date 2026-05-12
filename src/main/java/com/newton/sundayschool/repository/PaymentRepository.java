@@ -37,4 +37,12 @@ public interface PaymentRepository extends JpaRepository<Payment, UUID> {
 
     @Query("SELECT COALESCE(SUM(p.amount), 0) FROM Payment p WHERE p.status = 'ALLOCATED'")
     BigDecimal sumAllocatedPayments();
+
+    List<Payment> findTop10ByStatusOrderByReceivedAtDesc(Payment.Status status);
+
+    List<Payment> findTop5ByStatusOrderByReceivedAtDesc(Payment.Status status);
+
+    long countByStatus(Payment.Status status);
+
+    List<Payment> findByParentIdOrderByReceivedAtDesc(UUID parentId);
 }

@@ -49,9 +49,9 @@ class ChildControllerTest {
     @MockitoBean AdminUserDetailsService userDetailsService;
 
     @Test
-    void list_withoutBearerToken_returns403() throws Exception {
+    void list_withoutBearerToken_returns401() throws Exception {
         mockMvc.perform(get("/api/children"))
-                .andExpect(status().isForbidden());
+                .andExpect(status().isUnauthorized());
     }
 
     @Test

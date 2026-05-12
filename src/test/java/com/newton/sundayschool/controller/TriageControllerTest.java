@@ -115,9 +115,9 @@ class TriageControllerTest {
     }
 
     @Test
-    void list_unauthenticated_returns403() throws Exception {
+    void list_unauthenticated_returns401() throws Exception {
         mockMvc.perform(get("/api/triage"))
-                .andExpect(status().isForbidden());
+                .andExpect(status().isUnauthorized());
     }
 
     private ManualAllocationRequest buildRequest(UUID paymentId, UUID childId, BigDecimal amount) {

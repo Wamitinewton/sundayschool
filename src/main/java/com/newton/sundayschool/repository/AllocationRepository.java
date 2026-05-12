@@ -23,6 +23,8 @@ public interface AllocationRepository extends JpaRepository<Allocation, UUID> {
     @Query("SELECT COALESCE(SUM(a.amountAllocated), 0) FROM Allocation a WHERE a.child IS NOT NULL")
     BigDecimal totalGeneralContributions();
 
+    List<Allocation> findByChildIdOrderByCreatedAtDesc(UUID childId);
+
     @Query(value = """
             SELECT DATE_TRUNC('month', p.received_at) AS month,
                    SUM(a.amount_allocated)             AS total
